@@ -4,7 +4,7 @@
 //   giftcode.txt  the gift code (placeholder used if missing)
 // Run from the repo root: node build/build.mjs
 import { randomBytes, pbkdf2Sync, createCipheriv } from 'node:crypto';
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,11 +28,27 @@ if (code === 'GIFT_CODE_PLACEHOLDER') console.warn('warning: build/secret/giftco
 // 3. Inner experience: swipe-through with the Christmas card inside an iframe.
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const card = readFileSync(join(here, 'card.html'), 'utf8');
-const cardSection = `<section class="card on" data-kind="card" style="padding:0"><iframe title="Julekort" style="width:100%;height:100%;border:0" srcdoc="${esc(card)}"></iframe></section>`;
+const cardSection = `<section class="card" data-kind="card" style="padding:0"><iframe title="Julekort" style="width:100%;height:100%;border:0" srcdoc="${esc(card)}"></iframe></section>`;
+
+// Photos live only in the git-ignored build/secret/photos/NN.jpg, embedded as data URIs inside the encrypted payload.
+const photoDir = join(secret, 'photos');
+const photoFiles = existsSync(photoDir) ? readdirSync(photoDir).filter(f => /^\d+\.jpe?g$/i.test(f)).sort() : [];
+if (!photoFiles.length) console.warn('warning: no photos in build/secret/photos/, using placeholders');
+const photo = (n, file) => file
+  ? `<section class="card" data-kind="photo"><figure><div class="photo"><img alt="Bilde ${n}" src="data:image/jpeg;base64,${readFileSync(join(photoDir, file)).toString('base64')}"></div></figure></section>`
+  : `<section class="card" data-kind="photo"><figure><div class="photo">BILDE ${n}</div></figure></section>`;
+const sureSection = `<section class="card" data-kind="sure"><h2>Er du sikker på at du vil fortsette?</h2><p>Du har sett på telefonen i ganske lang tid nå.</p><button data-sure>Ja, fortsett</button><p id="sure-left" style="margin-top:12px;font-size:15px"></p></section>`;
+const loadingSection = `<section class="card" data-kind="loading"><h2>Teller mynter…</h2><div id="bar"><div id="fill"></div></div><p id="loadmsg">Dette tar litt tid.</p></section>`;
+const total = Math.max(photoFiles.length, 1);
+const parts = [];
+for (let n = 1; n <= total; n++) {
+  parts.push(photo(n, photoFiles[n - 1]));
+  if (n === 4) parts.push(sureSection);   // interruption after photo 4
+  if (n === 10) parts.push(loadingSection); // loading bar after photo 10
+}
 let deck = readFileSync(join(here, 'deck.html'), 'utf8');
-if (!deck.includes('<!--CARD-->')) throw new Error('deck.html has no <!--CARD--> marker');
-deck = deck.replace('<!--CARD-->', cardSection).replace('GIFT_CODE_PLACEHOLDER', code);
-deck = deck.replace('<section class="card on" data-kind="card"', '<section class="card" data-kind="card"');
+if (!deck.includes('<!--PHOTOS-->') || !deck.includes('<!--CARD-->')) throw new Error('deck.html is missing a marker');
+deck = deck.replace('<!--PHOTOS-->', parts.join('\n')).replace('<!--CARD-->', cardSection).replace('GIFT_CODE_PLACEHOLDER', code);
 
 // 4. Encrypt: random data key K seals the inner page; K is wrapped once per accepted passcode.
 const seal = (key, iv, plain) => {
