@@ -37,14 +37,14 @@ if (!photoFiles.length) console.warn('warning: no photos in build/secret/photos/
 const photo = (n, file) => file
   ? `<section class="card" data-kind="photo"><figure><div class="photo"><img alt="Bilde ${n}" src="data:image/jpeg;base64,${readFileSync(join(photoDir, file)).toString('base64')}"></div></figure></section>`
   : `<section class="card" data-kind="photo"><figure><div class="photo">BILDE ${n}</div></figure></section>`;
-const sureSection = `<section class="card" data-kind="sure"><h2>Er du sikker på at du vil fortsette?</h2><p>Du har sett på telefonen i ganske lang tid nå.</p><button data-sure>Ja, fortsett</button><p id="sure-left" style="margin-top:12px;font-size:15px"></p></section>`;
-const loadingSection = `<section class="card" data-kind="loading"><h2>Teller mynter…</h2><div id="bar"><div id="fill"></div></div><p id="loadmsg">Dette tar litt tid.</p></section>`;
-const total = Math.max(photoFiles.length, 1);
+// The story (text cards and photo groups) comes from build/story.mjs.
+const sum = readOr(join(secret, 'giftsum.txt'), 'SUM_PLACEHOLDER');
+if (sum === 'SUM_PLACEHOLDER') console.warn('warning: build/secret/giftsum.txt missing, using SUM_PLACEHOLDER');
+const story = (await import('./story.mjs')).default;
 const parts = [];
-for (let n = 1; n <= total; n++) {
-  parts.push(photo(n, photoFiles[n - 1]));
-  if (n === 4) parts.push(sureSection);   // interruption after photo 4
-  if (n === 10) parts.push(loadingSection); // loading bar after photo 10
+for (const item of story) {
+  if (item.text) parts.push(`<section class="card text" data-kind="text">${item.text.replaceAll('{{SUM}}', sum)}</section>`);
+  if (item.photos) for (const n of item.photos) parts.push(photo(n, photoFiles[n - 1]));
 }
 // Videos (build/secret/videos/NN.mp4) come after the photos, embedded in the encrypted payload too.
 const videoDir = join(secret, 'videos');
@@ -54,8 +54,8 @@ for (const f of videoFiles) {
   parts.push(`<section class="card" data-kind="video"><div class="photo"><video controls playsinline preload="metadata" src="${src}"></video></div></section>`);
 }
 let deck = readFileSync(join(here, 'deck.html'), 'utf8');
-if (!deck.includes('<!--PHOTOS-->') || !deck.includes('<!--CARD-->')) throw new Error('deck.html is missing a marker');
-deck = deck.replace('<!--PHOTOS-->', parts.join('\n')).replace('<!--CARD-->', cardSection).replace('GIFT_CODE_PLACEHOLDER', code);
+if (!deck.includes('<!--PHOTOS-->')) throw new Error('deck.html is missing the <!--PHOTOS--> marker');
+deck = deck.replace('<!--PHOTOS-->', parts.join('\n')).replace('<!--CARD-->', '').replace('GIFT_CODE_PLACEHOLDER', code);
 
 // 4. Encrypt: random data key K seals the inner page; K is wrapped once per accepted passcode.
 const seal = (key, iv, plain) => {
