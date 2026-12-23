@@ -12,7 +12,7 @@ export default [
       <p><strong>Vi trenger DEG!</strong></p>
       <p>Tre på uniformen, rett ryggen og gjør deg klar. Dette oppdraget er ikke for pyser. 🚒</p>`
   },
-  { photos: [1, 2, 3] }, // 3 pictures of training
+  { photos: [26, 28, 29] }, // 3 pictures of training (the trainee on the dummy, the ladder and the classroom)
 
   {
     text: `
