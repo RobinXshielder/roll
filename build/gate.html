@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="nb"><head><meta charset="utf-8"><title>Ingenting her</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#a80f2b;color:#fff;font:18px/1.4 system-ui,sans-serif;text-align:center}
+form{width:min(320px,100%);display:grid;gap:14px;animation:rise .6s ease both}[hidden]{display:none}label{font:400 30px/1.15 Georgia,serif}
+input,button{font:inherit;width:100%;min-height:52px;border:0;border-radius:26px;padding:0 22px;text-align:center}input{background:#fff;color:#4d0716}button{background:#0f5a43;color:#fff;font-weight:600}
+button:disabled{opacity:.7;cursor:progress}input.no{animation:shake .45s ease}input[aria-invalid=true]{box-shadow:0 0 0 3px #ffb4c2}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}p{margin:0;min-height:1.4em}
+@media (prefers-reduced-motion:reduce){form,input.no{animation:none}}</style>
+</head><body><p id="none" hidden>Ingenting å se her.</p>
+<noscript><p>Ingenting å se her.</p></noscript>
+<form id="f" hidden><label for="pw">Hva er favorittgodteriet ditt?</label><input id="pw" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="msg" required><button id="go">Åpne</button><p id="msg" role="status"></p></form>
+<script>
+{
+const $=i=>document.getElementById(i);
+const CHECK="{{CHECK}}", WRAPPED={{WRAPPED}}, PAYLOAD="{{PAYLOAD}}";
+const enc=new TextEncoder(), dec=new TextDecoder();
+const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64=u=>{let s='';u.forEach(x=>s+=String.fromCharCode(x));return btoa(s)};
+const pbkdf2=async(pass,salt)=>new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:300000,hash:'SHA-256'},await crypto.subtle.importKey('raw',pass,'PBKDF2',false,['deriveBits']),256));
+const aesKey=(raw)=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+const unseal=async(raw,data)=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},await aesKey(raw),data.slice(12)));
+let frag;
+// Step 1: the secret link. Without the right #fragment the page says nothing.
+(async()=>{try{frag=enc.encode(location.hash.slice(1));if(!frag.length)throw 0;
+if(b64(await pbkdf2(frag,enc.encode('sticker')))!==CHECK)throw 0;
+$('f').hidden=false;$('pw').focus()}catch{$('none').hidden=false}})();
+// Step 2: the passcode. "pære", "pare", "paere" and "pere" all normalise to a key that opens the payload.
+const norm=s=>s.toLowerCase().replace(/æ/g,'ae').replace(/ø/g,'o').replace(/å/g,'a').normalize('NFD').replace(/[^a-z]/g,'');
+$('f').onsubmit=async e=>{e.preventDefault();const go=$('go');go.disabled=true;go.textContent='…';$('msg').textContent='Sjekker…';
+try{let p=norm($('pw').value);if(p==='paere')p='pare';if(!p)throw 0;
+const wk=await pbkdf2(enc.encode(p),frag);
+let K=null;for(const w of WRAPPED){try{K=await unseal(wk,unb(w));break}catch{}}
+if(!K)throw 0;
+const t=dec.decode(await unseal(K,unb(PAYLOAD)));
+document.open();document.write(t);document.close()}
+catch{go.disabled=false;go.textContent='Åpne';$('msg').textContent='Det var ikke riktig. Prøv igjen.';const i=$('pw');i.setAttribute('aria-invalid','true');i.classList.remove('no');void i.offsetWidth;i.classList.add('no');i.select()}};
+$('pw').oninput=()=>{$('pw').removeAttribute('aria-invalid');$('pw').classList.remove('no');$('msg').textContent=''};
+addEventListener('hashchange',()=>location.reload());
+}
+</script></body></html>
