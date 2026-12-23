@@ -46,6 +46,13 @@ for (let n = 1; n <= total; n++) {
   if (n === 4) parts.push(sureSection);   // interruption after photo 4
   if (n === 10) parts.push(loadingSection); // loading bar after photo 10
 }
+// Videos (build/secret/videos/NN.mp4) come after the photos, embedded in the encrypted payload too.
+const videoDir = join(secret, 'videos');
+const videoFiles = existsSync(videoDir) ? readdirSync(videoDir).filter(f => /^\d+\.mp4$/i.test(f)).sort() : [];
+for (const f of videoFiles) {
+  const src = `data:video/mp4;base64,${readFileSync(join(videoDir, f)).toString('base64')}`;
+  parts.push(`<section class="card" data-kind="video"><div class="photo"><video controls playsinline preload="metadata" src="${src}"></video></div></section>`);
+}
 let deck = readFileSync(join(here, 'deck.html'), 'utf8');
 if (!deck.includes('<!--PHOTOS-->') || !deck.includes('<!--CARD-->')) throw new Error('deck.html is missing a marker');
 deck = deck.replace('<!--PHOTOS-->', parts.join('\n')).replace('<!--CARD-->', cardSection).replace('GIFT_CODE_PLACEHOLDER', code);
