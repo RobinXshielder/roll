@@ -45,6 +45,7 @@ const parts = [];
 for (const item of story) {
   if (item.text) parts.push(`<section class="card text" data-kind="text">${item.text.replaceAll('{{SUM}}', sum)}</section>`);
   if (item.photos) for (const n of item.photos) parts.push(photo(n, photoFiles[n - 1]));
+  if (item.placeholders) for (let k = 1; k <= item.placeholders; k++) parts.push(photo(`plass ${k}`, undefined)); // empty box until the real picture exists
 }
 // Videos (build/secret/videos/NN.mp4) come after the photos, embedded in the encrypted payload too.
 const videoDir = join(secret, 'videos');

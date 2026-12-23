@@ -21,7 +21,7 @@ export default [
       <p>Faglige kvalifikasjoner er foreløpig ikke grundig dokumentert, men selvtilliten virker å være på plass.</p>
       <p>Det lover godt. 😎</p>`
   },
-  { photos: [4, 5, 6, 7] }, // 3-4 pictures in pressed situations, and being there when it matters
+  { placeholders: 4 }, // 3-4 pictures in pressed situations, and being there when it matters
 
   {
     text: `
@@ -31,7 +31,7 @@ export default [
       <p>Men det gjenstår én siste prøve …</p>
       <p>Er du klar for å ta ansvar når det virkelig brenner? 🔥</p>`
   },
-  { photos: [8, 9, 10] }, // 3 pictures in firefighter outfit, beauty context, reflexes and helmet
+  { placeholders: 3 }, // 3 pictures in firefighter outfit, beauty context, reflexes and helmet
 
   {
     text: `
@@ -40,7 +40,7 @@ export default [
       <p>Felles for dem alle er at de fortjener litt ekstra oppmerksomhet.</p>
       <p>Og vi har faktisk en liten overraskelse på lur …</p>`
   },
-  { photos: [11, 12, 13] }, // 3 pictures of passing tests, saving people, being a hero
+  { placeholders: 3 }, // 3 pictures of passing tests, saving people, being a hero
 
   {
     text: `
@@ -51,7 +51,7 @@ export default [
       <p>Så … trommevirvel … 🥁</p>
       <p><strong>ER DU KLAR FOR Å MOTTA DIN PREMIE?</strong></p>`
   },
-  { photos: [14] }, // the most beautiful firefighter, with a cape, like a superhero
+  { placeholders: 1 }, // the most beautiful firefighter, with a cape, like a superhero
 
   {
     text: `
