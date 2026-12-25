@@ -24,6 +24,10 @@ const fragBuf = Buffer.from(fragment, 'utf8');
 // 2. Gift code.
 const code = readOr(join(secret, 'giftcode.txt'), 'GIFT_CODE_PLACEHOLDER');
 if (code === 'GIFT_CODE_PLACEHOLDER') console.warn('warning: build/secret/giftcode.txt missing, using placeholder');
+// A web link in giftcode.txt becomes a clickable text link; anything else is shown as plain text.
+const giftHtml = /^https?:\/\/\S+$/.test(code)
+  ? `<a href="${code.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" target="_blank" rel="noopener" style="color:inherit">Click here to receive the link</a>`
+  : code;
 
 // 3. Inner experience: swipe-through with the Christmas card inside an iframe.
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -59,7 +63,7 @@ for (const f of videoFiles) {
 }
 let deck = readFileSync(join(here, 'deck.html'), 'utf8');
 if (!deck.includes('<!--PHOTOS-->')) throw new Error('deck.html is missing the <!--PHOTOS--> marker');
-deck = deck.replace('<!--PHOTOS-->', parts.join('\n')).replace('<!--CARD-->', '').replaceAll('GIFT_CODE_PLACEHOLDER', code);
+deck = deck.replace('<!--PHOTOS-->', parts.join('\n')).replace('<!--CARD-->', '').replaceAll('GIFT_CODE_PLACEHOLDER', giftHtml);
 
 // 4. Encrypt: random data key K seals the inner page; K is wrapped once per accepted passcode.
 const seal = (key, iv, plain) => {
