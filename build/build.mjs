@@ -44,7 +44,10 @@ const story = (await import('./story.mjs')).default;
 const parts = [];
 for (const item of story) {
   if (item.text) parts.push(`<section class="card text" data-kind="text">${item.text.replaceAll('{{SUM}}', sum)}</section>`);
-  if (item.photos) for (const n of item.photos) parts.push(photo(n, photoFiles[n - 1]));
+  if (item.photos) for (const n of item.photos) {
+    const name = `${String(n).padStart(2, '0')}.jpg`; // matched by file name, so removing other files does not shift numbers
+    parts.push(photo(n, photoFiles.includes(name) ? name : undefined));
+  }
   if (item.placeholders) for (let k = 1; k <= item.placeholders; k++) parts.push(photo(`plass ${k}`, undefined)); // empty box until the real picture exists
 }
 // Videos (build/secret/videos/NN.mp4) come after the photos, embedded in the encrypted payload too.
