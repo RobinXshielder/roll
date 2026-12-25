@@ -12,7 +12,7 @@ export default [
       <p><strong>Vi trenger DEG!</strong></p>
       <p>Tre på uniformen, rett ryggen og gjør deg klar. Dette oppdraget er ikke for pyser. 🚒</p>`
   },
-  { photos: [26, 28, 29] }, // 3 pictures of training (the trainee on the dummy, the ladder and the classroom)
+  { photos: [30, 31, 32, 33, 34] }, // training: hose with instructor, ladder, dragging the dummy, hose on the ground, pole
 
   {
     text: `
@@ -21,7 +21,7 @@ export default [
       <p>Faglige kvalifikasjoner er foreløpig ikke grundig dokumentert, men selvtilliten virker å være på plass.</p>
       <p>Det lover godt. 😎</p>`
   },
-  { placeholders: 4 }, // 3-4 pictures in pressed situations, and being there when it matters
+  { photos: [35, 36, 37, 38] }, // pressed situations: cat from the tree, car rescue, hallway fire, forcing the door
 
   {
     text: `
@@ -31,7 +31,7 @@ export default [
       <p>Men det gjenstår én siste prøve …</p>
       <p>Er du klar for å ta ansvar når det virkelig brenner? 🔥</p>`
   },
-  { placeholders: 3 }, // 3 pictures in firefighter outfit, beauty context, reflexes and helmet
+  { photos: [39, 40, 41, 42, 43] }, // beauty context: firefighter outfit, beauty pageant pictures
 
   {
     text: `
@@ -40,7 +40,7 @@ export default [
       <p>Felles for dem alle er at de fortjener litt ekstra oppmerksomhet.</p>
       <p>Og vi har faktisk en liten overraskelse på lur …</p>`
   },
-  { placeholders: 3 }, // 3 pictures of passing tests, saving people, being a hero
+  { photos: [44, 45, 46, 47, 48, 49] }, // passing tests, saving people, being a hero: rescues, classroom, kitchen, certificate, celebration
 
   {
     text: `
@@ -51,7 +51,7 @@ export default [
       <p>Så … trommevirvel … 🥁</p>
       <p><strong>ER DU KLAR FOR Å MOTTA DIN PREMIE?</strong></p>`
   },
-  { placeholders: 1 }, // the most beautiful firefighter, with a cape, like a superhero
+  { photos: [50] }, // the most beautiful firefighter, with a cape, like a superhero
 
   {
     text: `
