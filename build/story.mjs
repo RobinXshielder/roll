@@ -19,7 +19,8 @@ export default [
       <h2>STATUSRAPPORT 01 – UNDER OPPLÆRING</h2>
       <p>Vi må innrømme at du ser overraskende godt ut i uniform.</p>
       <p>Faglige kvalifikasjoner er foreløpig ikke grundig dokumentert, men selvtilliten virker å være på plass.</p>
-      <p>Det lover godt. 😎</p>`
+      <p>Det lover godt. 😎</p>
+      <p>Nå er det videre til ekte situasjoner.</p>`
   },
   { photos: [35, 36, 37, 38] }, // pressed situations: cat from the tree, car rescue, hallway fire, forcing the door
 
@@ -31,7 +32,7 @@ export default [
       <p>Men det gjenstår én siste prøve …</p>
       <p>Er du klar for å ta ansvar når det virkelig brenner? 🔥</p>`
   },
-  { photos: [39, 40, 41, 42, 43] }, // beauty context: firefighter outfit, beauty pageant pictures
+  { photos: [44, 45, 46, 47, 48, 49] }, // status 2: passing tests, saving people, classroom, kitchen, certificate, celebration
 
   {
     text: `
@@ -40,7 +41,7 @@ export default [
       <p>Felles for dem alle er at de fortjener litt ekstra oppmerksomhet.</p>
       <p>Og vi har faktisk en liten overraskelse på lur …</p>`
   },
-  { photos: [44, 45, 46, 47, 48, 49] }, // passing tests, saving people, being a hero: rescues, classroom, kitchen, certificate, celebration
+  { photos: [39, 40, 41, 42, 43] }, // status 3: firefighter outfit, beauty pageant pictures
 
   {
     text: `
@@ -60,5 +61,6 @@ export default [
       <p>Som takk for innsatsen tildeles du herved:</p>
       <p><strong>💰 {{SUM}} KRONER! 💰</strong></p>
       <p><strong>Takk for innsatsen, helt!</strong></p>`
-  }
+  },
+  { photos: [52] } // last picture, just before the gift code
 ];
