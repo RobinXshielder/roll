@@ -56,7 +56,7 @@ for (const f of videoFiles) {
 }
 let deck = readFileSync(join(here, 'deck.html'), 'utf8');
 if (!deck.includes('<!--PHOTOS-->')) throw new Error('deck.html is missing the <!--PHOTOS--> marker');
-deck = deck.replace('<!--PHOTOS-->', parts.join('\n')).replace('<!--CARD-->', '').replace('GIFT_CODE_PLACEHOLDER', code);
+deck = deck.replace('<!--PHOTOS-->', parts.join('\n')).replace('<!--CARD-->', '').replaceAll('GIFT_CODE_PLACEHOLDER', code);
 
 // 4. Encrypt: random data key K seals the inner page; K is wrapped once per accepted passcode.
 const seal = (key, iv, plain) => {
