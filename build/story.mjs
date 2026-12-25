@@ -12,7 +12,7 @@ export default [
       <p><strong>Vi trenger DEG!</strong></p>
       <p>Tre på uniformen, rett ryggen og gjør deg klar. Dette oppdraget er ikke for pyser. 🚒</p>`
   },
-  { photos: [30, 31, 32, 33, 34] }, // training: hose with instructor, ladder, dragging the dummy, hose on the ground, pole
+  { photos: [51, 30, 31, 32, 33, 34] }, // training: getting dressed, hose with instructor, ladder, dragging the dummy, hose on the ground, pole
 
   {
     text: `
@@ -59,9 +59,6 @@ export default [
       <p>Du har bestått oppdraget med glans!</p>
       <p>Som takk for innsatsen tildeles du herved:</p>
       <p><strong>💰 {{SUM}} KRONER! 💰</strong></p>
-      <p>Hva du velger å bruke belønningen på, er helt opp til deg.</p>
-      <p>Kanskje noe fornuftig, kanskje noe fullstendig unødvendig – eller kanskje du bare lar pengene brenne litt i lomma. 🔥</p>
-      <p><strong>Takk for innsatsen, helt!</strong></p>
-      <p>Hilsen ditt hemmelige gaveutvalg ❤️</p>`
+      <p><strong>Takk for innsatsen, helt!</strong></p>`
   }
 ];
